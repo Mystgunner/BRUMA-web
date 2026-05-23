@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRUMA — Alta Cocina Fusión Marina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Josefin+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#081321;
+color:#f5f0eb;
+font-family:'Josefin Sans',sans-serif;
+overflow-x:hidden;
+}
+
+body::-webkit-scrollbar{
+width:10px;
+}
+
+body::-webkit-scrollbar-thumb{
+background:#c9a96e;
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:1.5rem 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(8,19,33,0.95);
+backdrop-filter:blur(10px);
+z-index:999;
+border-bottom:1px solid rgba(201,169,110,0.15);
+}
+
+.nav-logo{
+font-family:'Cormorant Garamond',serif;
+font-size:1.8rem;
+letter-spacing:0.2em;
+text-decoration:none;
+color:#f5f0eb;
+}
+
+.nav-logo span{
+color:#c9a96e;
+}
+
+.nav-links{
+display:flex;
+gap:2rem;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#c8d8e8;
+font-size:0.75rem;
+text-transform:uppercase;
+letter-spacing:0.15em;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#c9a96e;
+}
+
+section{
+padding:8rem 8%;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(5,12,20,0.75),rgba(5,12,20,0.92)),
+url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.logo-wave{
+width:160px;
+margin-bottom:2rem;
+}
+
+.hero-title{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(4rem,10vw,8rem);
+font-weight:300;
+letter-spacing:0.15em;
+text-transform:uppercase;
+line-height:0.9;
+}
+
+.hero-subtitle{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(1.2rem,3vw,2rem);
+font-style:italic;
+color:#c9a96e;
+margin-top:1rem;
+}
+
+.hero-description{
+margin-top:2rem;
+line-height:1.8;
+font-size:1rem;
+color:#d7e0ea;
+max-width:700px;
+margin-inline:auto;
+}
+
+.hero-button{
+display:inline-block;
+margin-top:3rem;
+padding:1rem 2rem;
+border:1px solid #c9a96e;
+color:#c9a96e;
+text-decoration:none;
+text-transform:uppercase;
+font-size:0.8rem;
+letter-spacing:0.15em;
+transition:0.3s;
+}
+
+.hero-button:hover{
+background:#c9a96e;
+color:#081321;
+}
+
+.section-tag{
+font-size:0.7rem;
+text-transform:uppercase;
+letter-spacing:0.4em;
+color:#c9a96e;
+margin-bottom:1rem;
+}
+
+.section-title{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(2.5rem,5vw,4rem);
+font-weight:300;
+margin-bottom:2rem;
+line-height:1.1;
+}
+
+.section-text{
+max-width:900px;
+line-height:1.9;
+color:#d3dce6;
+font-size:1rem;
+}
+
+.concept-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:2rem;
+margin-top:4rem;
+}
+
+.concept-card{
+padding:2rem;
+border:1px solid rgba(201,169,110,0.2);
+background:rgba(255,255,255,0.02);
+backdrop-filter:blur(6px);
+transition:0.3s;
+}
+
+.concept-card:hover{
+transform:translateY(-5px);
+border-color:#c9a96e;
+}
+
+.concept-card h3{
+font-family:'Cormorant Garamond',serif;
+font-size:1.6rem;
+margin-bottom:1rem;
+color:#c9a96e;
+}
+
+.concept-card p{
+line-height:1.7;
+color:#d7e0ea;
+font-size:0.95rem;
+}
+
+.dark-section{
+background:#0c1c2f;
+}
+
+.menu-category{
+margin-top:4rem;
+}
+
+.menu-category h3{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+color:#c9a96e;
+margin-bottom:2rem;
+border-bottom:1px solid rgba(201,169,110,0.2);
+padding-bottom:1rem;
+}
+
+.menu-item{
+margin-bottom:2rem;
+padding-bottom:1.5rem;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.menu-header{
+display:flex;
+justify-content:space-between;
+gap:1rem;
+margin-bottom:0.7rem;
+}
+
+.menu-name{
+font-family:'Cormorant Garamond',serif;
+font-size:1.5rem;
+}
+
+.menu-price{
+color:#c9a96e;
+font-weight:600;
+}
+
+.menu-description{
+line-height:1.7;
+color:#cfd8e1;
+font-size:0.95rem;
+}
+
+.values-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:1.5rem;
+margin-top:3rem;
+}
+
+.value-box{
+background:#10243c;
+padding:2rem;
+border-left:3px solid #c9a96e;
+}
+
+.value-box h4{
+font-family:'Cormorant Garamond',serif;
+font-size:1.5rem;
+margin-bottom:1rem;
+}
+
+.value-box p{
+line-height:1.7;
+color:#d7e0ea;
+font-size:0.92rem;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:2rem;
+margin-top:4rem;
+}
+
+.stat-card{
+text-align:center;
+padding:2.5rem 1.5rem;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(201,169,110,0.15);
+}
+
+.stat-card h3{
+font-size:3rem;
+font-family:'Cormorant Garamond',serif;
+color:#c9a96e;
+margin-bottom:1rem;
+}
+
+.stat-card p{
+color:#d7e0ea;
+line-height:1.6;
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:3rem;
+margin-top:3rem;
+}
+
+.contact-box{
+background:#10243c;
+padding:2.5rem;
+border:1px solid rgba(201,169,110,0.15);
+}
+
+.contact-box h3{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+margin-bottom:1.5rem;
+color:#c9a96e;
+}
+
+.contact-box p{
+line-height:1.9;
+color:#d7e0ea;
+margin-bottom:1rem;
+}
+
+.social-links{
+display:flex;
+flex-direction:column;
+gap:1rem;
+margin-top:1rem;
+}
+
+.social-links a{
+text-decoration:none;
+color:#f5f0eb;
+transition:0.3s;
+}
+
+.social-links a:hover{
+color:#c9a96e;
+}
+
+.map-frame{
+width:100%;
+height:350px;
+border:none;
+margin-top:2rem;
+}
+
+.footer{
+padding:3rem 8%;
+text-align:center;
+background:#050d17;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.footer p{
+color:#aab8c7;
+line-height:1.8;
+font-size:0.9rem;
+}
+
+@media(max-width:900px){
+.navbar{
+flex-direction:column;
+gap:1rem;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero{
+padding-top:8rem;
+}
+
+.menu-header{
+flex-direction:column;
+}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<a href="#inicio" class="nav-logo">BRUMA<span>.</span></a>
+
+<ul class="nav-links">
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#concepto">Concepto</a></li>
+<li><a href="#carta">Carta</a></li>
+<li><a href="#valores">Valores</a></li>
+<li><a href="#propuesta">Propuesta</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="inicio">
+<div class="hero-content">
+
+<svg class="logo-wave" viewBox="0 0 100 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 38C25 38 32 12 48 12C62 12 52 35 75 32C85 30.8 90 28 95 28" stroke="url(#hero-gradient)" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 38C35 28 42 19 50 19C60 19 56 34 72 32" stroke="url(#hero-gradient)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+<circle cx="82" cy="34" r="1.5" fill="#e8f0f8" opacity="0.6"/>
+<defs>
+<linearGradient id="hero-gradient" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#a0b0c0"/>
+<stop offset="50%" stop-color="#e8f0f8"/>
+<stop offset="100%" stop-color="#c9a96e"/>
+</linearGradient>
+</defs>
+</svg>
+
+<h1 class="hero-title">Bruma</h1>
+<p class="hero-subtitle">Entre la niebla y el fuego</p>
+
+<p class="hero-description">
+Restaurante de alta cocina fusión latino-asiática y europea enfocado en pescados y mariscos.
+Una propuesta contemporánea que combina sostenibilidad, creatividad culinaria,
+respeto por las vedas marinas y porciones auténticamente abundantes.
+</p>
+
+<a href="#carta" class="hero-button">Explorar Experiencia</a>
+</div>
+</section>
+
+<section id="concepto">
+<p class="section-tag">Concepto gastronómico</p>
+<h2 class="section-title">Alta cocina marina sin minimalismo vacío</h2>
+
+<p class="section-text">
+BRUMA nace como una propuesta innovadora de cocina fusión marina en Jesús María.
+El proyecto integra técnicas asiáticas, creatividad europea y la contundencia de la sazón latina,
+rompiendo la idea de que la gastronomía sofisticada debe estar ligada a porciones reducidas.
+El restaurante se enfoca en el aprovechamiento integral de los insumos, el respeto absoluto por las temporadas marinas y la creación de una experiencia social cálida y memorable.
+</p>
+
+<div class="concept-grid">
+<div class="concept-card">
+<h3>Fusión Latino-Asiática</h3>
+<p>
+Sabores marinos peruanos combinados con técnicas nikkei, texturas contemporáneas y una ejecución moderna.
+</p>
+</div>
+
+<div class="concept-card">
+<h3>Sostenibilidad Real</h3>
+<p>
+Respeto riguroso por vedas marinas, productos de temporada y aprovechamiento consciente de recursos.
+</p>
+</div>
+
+<div class="concept-card">
+<h3>Experiencia Social</h3>
+<p>
+Diseño pensado para familias, parejas y grupos, priorizando comodidad, abundancia y conexión.
+</p>
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="carta">
+<p class="section-tag">Menú contemporáneo</p>
+<h2 class="section-title">Carta BRUMA</h2>
+
+<div class="menu-category">
+<h3>Entradas Marinas</h3>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Ceviche Clásico BRUMA</span>
+<span class="menu-price">S/ 25.90</span>
+</div>
+<p class="menu-description">
+Pesca del día marinada en leche de tigre cítrica, choclo, camote glaseado y cebolla morada encurtida.
+</p>
+</div>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Tiradito Oriental</span>
+<span class="menu-price">S/ 29.90</span>
+</div>
+<p class="menu-description">
+Láminas de pesca fresca con salsa nikkei cremosa, aceite de sésamo y crocante de quinua.
+</p>
+</div>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Pulpo Anticuchero</span>
+<span class="menu-price">S/ 34.90</span>
+</div>
+<p class="menu-description">
+Pulpo grillado con emulsión de ají panca y papas crocantes al romero.
+</p>
+</div>
+</div>
+
+<div class="menu-category">
+<h3>Fondos de Autor</h3>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Arroz Thai Marino</span>
+<span class="menu-price">S/ 42.90</span>
+</div>
+<p class="menu-description">
+Arroz aromático salteado con mariscos frescos, leche de coco, hierbas asiáticas y reducción marina.
+</p>
+</div>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Pesca al Fuego de Bruma</span>
+<span class="menu-price">S/ 46.90</span>
+</div>
+<p class="menu-description">
+Filete de pesca de temporada con mantequilla de miso, vegetales grillados y crema de yuca.
+</p>
+</div>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Ramen Marino Criollo</span>
+<span class="menu-price">S/ 39.90</span>
+</div>
+<p class="menu-description">
+Caldo concentrado de mariscos con noodles artesanales, chashu marino y aceite de ají amarillo.
+</p>
+</div>
+</div>
+
+<div class="menu-category">
+<h3>Postres</h3>
+
+<div class="menu-item">
+<div class="menu-header">
+<span class="menu-name">Suspiro de Coco y Sake</span>
+<span class="menu-price">S/ 18.90</span>
+</div>
+<p class="menu-description">
+Interpretación contemporánea del clásico peruano con notas orientales y crocante de sésamo.
+</p>
+</div>
+</div>
+</section>
+
+<section id="valores">
+<p class="section-tag">Identidad empresarial</p>
+<h2 class="section-title">Visión, misión y valores</h2>
+
+<p class="section-text">
+BRUMA busca consolidarse como un referente nacional en gastronomía marina fusión,
+combinando innovación culinaria, sostenibilidad y experiencias memorables.
+La marca se construye sobre la creatividad, el respeto por el producto y una atención cálida enfocada en el consumidor moderno.
+</p>
+
+<div class="values-grid">
+<div class="value-box">
+<h4>Sostenibilidad</h4>
+<p>Respeto absoluto por el entorno marino y los ciclos naturales del océano.</p>
+</div>
+
+<div class="value-box">
+<h4>Creatividad</h4>
+<p>Aplicación de pensamiento lateral y técnicas innovadoras en cada preparación.</p>
+</div>
+
+<div class="value-box">
+<h4>Calidad</h4>
+<p>Selección rigurosa de productos frescos y estándares altos de ejecución.</p>
+</div>
+
+<div class="value-box">
+<h4>Experiencia</h4>
+<p>Creación de momentos memorables mediante ambiente, servicio y gastronomía.</p>
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="propuesta">
+<p class="section-tag">Propuesta de valor</p>
+<h2 class="section-title">Innovación marina con identidad propia</h2>
+
+<div class="stats-grid">
+<div class="stat-card">
+<h3>Fusión</h3>
+<p>Cocina latinoamericana, asiática y europea integradas en una sola experiencia gastronómica.</p>
+</div>
+
+<div class="stat-card">
+<h3>Abundancia</h3>
+<p>Alta cocina contemporánea con porciones generosas adaptadas al consumidor local.</p>
+</div>
+
+<div class="stat-card">
+<h3>Sostenibilidad</h3>
+<p>Respeto absoluto por vedas marinas y aprovechamiento integral de los insumos.</p>
+</div>
+
+<div class="stat-card">
+<h3>Experiencia</h3>
+<p>Ambiente marino rústico, servicio cálido y una propuesta sensorial memorable.</p>
+</div>
+</div>
+
+<div style="margin-top:4rem">
+<p class="section-text">
+BRUMA redefine la cocina fusión marina contemporánea combinando la intensidad de la sazón latinoamericana,
+la precisión técnica asiática y la elegancia culinaria europea.
+La propuesta busca romper el esquema tradicional de la alta cocina minimalista,
+ofreciendo platos visualmente sofisticados, sabores complejos y porciones auténticamente abundantes.
+
+Cada experiencia dentro del restaurante está diseñada para conectar innovación, sostenibilidad y cercanía,
+creando un espacio donde el comensal disfruta gastronomía de autor sin perder la esencia social y acogedora del paladar peruano.
+</p>
+</div>
+</section>
+
+<section id="contacto">
+<p class="section-tag">Ubicación y reservas</p>
+<h2 class="section-title">Visítanos en Jesús María</h2>
+
+<div class="contact-grid">
+<div class="contact-box">
+<h3>Ubicación</h3>
+<p>
+Centro Comercial San Felipe
+<br>
+Av. Gregorio Escobedo 4
+<br>
+Jesús María, Lima - Perú
+</p>
+
+<p>
+Ubicados frente al flujo comercial de Real Plaza Salaverry y dentro de una de las zonas gastronómicas con mayor crecimiento del distrito.
+</p>
+</div>
+
+<div class="contact-box">
+<h3>Redes Sociales</h3>
+<p>
+Síguenos para conocer nuevas experiencias, platos de temporada y eventos gastronómicos.
+</p>
+
+<div class="social-links">
+<a href="https://www.instagram.com/bruma.spe?igsh=MXBoa3doOTFhejN0OA==" target="_blank">Instagram — @bruma.spe</a>
+<a href="https://www.tiktok.com/@bruma.spe?_r=1&_t=ZS-96PepqcM97x" target="_blank">TikTok — @bruma.spe</a>
+</div>
+</div>
+</div>
+
+<iframe class="map-frame" src="https://maps.google.com/maps?q=Centro%20Comercial%20San%20Felipe%20Jes%C3%BAs%20Mar%C3%ADa&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+</section>
+
+<footer class="footer">
+<p>
+BRUMA © 2026 — Restaurante de Alta Cocina Fusión Marina
+<br>
+“El encuentro del sabor, la frescura y la abundancia marina.”
+</p>
+</footer>
+
+</body>
+</html>
